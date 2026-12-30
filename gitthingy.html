@@ -2,130 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Made by gitthingy/source/build.mjs. Change the source, not this file.
-     The other pages at this address share its storage and could look into this page. Trunkline takes people's
-     GitHub tokens, so it runs in a sealed frame: "sandbox" without allow-same-origin puts it in an origin of its
-     own that no other page can read. Never add allow-same-origin here. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://blocksco.moe.page/gitthingy/app.html https://blocksco.moe.page/gitthingy/google.html; script-src 'sha256-N771DGwLXKNJNZECUvQYLeGpe2b9VbbXbOjqqTA4O0g=' 'sha256-Mi2jphK9QcVotAu2q2LL6g0IQFdl/9MeU+L3mECbaPw=' 'sha256-vz2MBtq1y0Pa9s7wH0M09l3uyIltwQA3GHyK0m9kS9M=' https://www.clarity.ms https://scripts.clarity.ms https://eu-assets.i.posthog.com/static/array.js https://blocksco.moe.page/gitthingy/trunkline-extra.js; connect-src https://*.clarity.ms https://eu.i.posthog.com https://blocksco-tracker.nicholas-tritsaris13.workers.dev; style-src 'sha256-8K3ptYrJ1pcvseuTzkU68IvtGB9FEWOwuqoZEy9riHQ=' 'sha256-YRuLnRTlsYVmDZ66+T5dXl/7o+A61j9pvaAgyvsthNM='; img-src https://blocksco.moe.page/gitthingy/img/; base-uri 'none'; form-action 'none'">
-<title>Trunkline: your whole GitHub account on one map</title>
-<meta name="description" content="One road map of every repository, folder, file and link in a GitHub account. Runs in your browser and keeps none of your code.">
+<title>Trunkline has moved</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1c6e40">
-<link rel="icon" href="gitthingy/img/logo.svg" type="image/svg+xml">
-<style>html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#d6dce0;font:13px/1.5 Tahoma,Verdana,sans-serif}iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0}p{padding:20px}</style>
-<script defer src="gitthingy/trunkline-extra.js?v=51714"></script>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://trunkline.moe.page/">
+<!-- Trunkline lives at https://trunkline.moe.page now, from https://github.com/Nicholas-Tritsaris/trunkline. This page only sends old links there. -->
+<script>location.replace('https://trunkline.moe.page/' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://trunkline.moe.page/"></noscript>
+<style>body{margin:0;padding:40px 20px;text-align:center;font:14px/1.5 Tahoma,Verdana,sans-serif;color:#1c2227;background:#d6dce0}a{color:#1f55a0}</style>
 </head>
 <body>
-<noscript><p>Trunkline draws its map with JavaScript. Switch JavaScript on for this page to use it.</p></noscript>
-<iframe title="Trunkline" src="gitthingy/app.html?v=51714" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="clipboard-write *" referrerpolicy="no-referrer"></iframe>
-<script>
-// The sealed page cannot hear the sign-in window by itself, so this passes its message in, and the answer back out.
-const frame = document.querySelector('iframe'), line = new BroadcastChannel('trunkline sign-in');
-line.onmessage = e => { if (e.data && e.data.id) frame.contentWindow.postMessage({ signIn: e.data }, '*'); };
-addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && typeof e.data.heard === 'string') line.postMessage({ heard: e.data.heard }); });
-</script>
-<script>
-// Microsoft Clarity, PostHog and Google count visits. They run out here, where there is nothing to see but the sealed frame: no token,
-// name, repository or line of code ever reaches this page. Never add them to app.html, to signed-in.html or to the login service.
-// None runs for somebody whose browser asks sites not to track them.
-if (!navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
-    // They get no cookies and no storage, so they cannot recognise anybody, and those of the Block's Co site are left alone. The rules at
-    // the top of this page also keep out the picture Clarity asks for, which sets advertising cookies, and every PostHog script but the first.
-    for (const [on, name] of [[document, 'cookie'], [window, 'sessionStorage'], [window, 'localStorage']]) Object.defineProperty(on, name, { get: () => '', set: () => { } });
-    // Of the page somebody came from they get the site alone, and of this page's address only the utm_ words that say which post it was in.
-    const from = document.referrer.match(/^[a-z-]+:\/\/[^/?#]+/i), words = [...new URLSearchParams(location.search)].filter(([k]) => /^utm_[a-z]+$/.test(k));
-    Object.defineProperty(document, 'referrer', { get: () => from ? from[0] + '/' : '' });
-    if (location.search || location.hash) history.replaceState(null, '', location.pathname + (words.length ? '?' + new URLSearchParams(words) : ''));
-
-    // Clarity
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zzymajxzq8");
-    clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
-
-    // PostHog. The key is made to be public: it can add a visit and read nothing.
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="af cf hf df pf mf init ev iv Vf Qf ov Dh tv lv Xf zf capture Ju getExtension nv rs Kf Yf calculateEventProperties pv gv register register_once register_for_session unregister unregister_for_session bv Uf yv getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Wf Jf identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset wv shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted markUserActivity captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty fv hv createPersonProfile setInternalOrTestUser vv xf kf opt_in_capturing opt_out_capturing Sf has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Sv av debug Lh xt getPageViewId captureTraceFeedback captureTraceMetric jf".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init('phc_CmfCrGXdSEHvZ9cziHDv7sH3CdGw583HgSw8bKjdCumC', {
-        api_host: 'https://eu.i.posthog.com',
-        defaults: '2026-08-30',
-        person_profiles: 'identified_only',
-        persistence: 'memory',
-        disable_session_recording: true,
-        // PostHog would also gather clicks, heatmaps, errors and speeds, show surveys and take settings from its own site. All of that is off.
-        autocapture: false, rageclick: false, capture_heatmaps: false, capture_dead_clicks: false, capture_exceptions: false, capture_performance: false,
-        disable_surveys: true, advanced_disable_flags: true, disable_external_dependency_loading: true,
-    });
-
-    // Google Tag Manager can load other scripts at any time, so it does not run on this page at all. It gets an empty frame of its own (google.html).
-    const google = document.createElement('iframe'); google.hidden = true; google.title = 'Visit count'; google.setAttribute('sandbox', 'allow-scripts'); google.referrerPolicy = 'no-referrer';
-    google.src = 'gitthingy/google.html?v=51714#' + new URLSearchParams({ page: location.href, from: document.referrer }); document.body.append(google);
-
-    // The sealed page may say that one of these five things was done. Nothing else gets through, so nothing private can.
-    const DONE = { github: 'Signed in with GitHub', token: 'Signed in with a token', public: 'Looked up a public account', map: 'Made a map', sample: 'Opened the sample map' };
-    addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && Object.hasOwn(DONE, e.data.did)) { clarity('event', DONE[e.data.did]); posthog.capture(DONE[e.data.did]); google.contentWindow.postMessage(DONE[e.data.did], '*'); } });
-}
-</script>
-<style>
-.ask{box-sizing:border-box;width:300px;max-width:calc(100vw - 12px);max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);margin:auto;padding:0;overflow:hidden;border:2px solid #d3d8e3;border-radius:12px;outline:0;color:#fff;background:radial-gradient(150% 62px at 50% 0,#6b7ca3,#46587f 97%,rgba(70,88,127,0) 100%) no-repeat,linear-gradient(#24365f,#14244c 62%,#1a2b57);box-shadow:0 0 0 1px rgba(10,18,42,.75),0 9px 26px rgba(0,0,0,.7);font:15px/19px "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;text-shadow:0 -1px 0 rgba(0,0,0,.6);-webkit-user-select:none;user-select:none}
-.ask[open]{display:flex;flex-direction:column}
-.ask::backdrop{background:radial-gradient(farthest-corner at 50% 45%,rgba(0,0,0,.12),rgba(0,0,0,.55));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ask-text{flex:0 1 auto;min-height:0;overflow:auto;padding:16px 14px 4px}
-.ask h2{margin:0 0 8px;font-size:18px;line-height:22px}
-.ask p{margin:0;padding:0}
-.ask p button{margin:0;padding:0;border:0;color:#fff;background:none;font:inherit;font-weight:bold;text-decoration:underline;text-shadow:inherit;cursor:pointer}
-.ask-keys{flex:none;display:flex;gap:8px;margin:0;padding:12px 10px 10px}
-.ask-keys button{flex:1 1 0;min-width:0;height:44px;margin:0;padding:0 4px;border:1px solid #0d1836;border-radius:7px;color:#fff;background:linear-gradient(#7a89ac,#55678f 49%,#3b4f7c 51%,#4a5e8c);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 0 rgba(255,255,255,.18);font:inherit;font-size:17px;font-weight:bold;text-shadow:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
-.ask-keys button:hover{background:linear-gradient(#8493b6,#5f729b 49%,#435887 51%,#53689a)}
-.ask-keys button:active{background:linear-gradient(#3d5da0,#2b4a90 49%,#17367e 51%,#2650a6)}
-.ask button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ask::backdrop{background:rgba(20,26,40,.72)}}
-@media (prefers-reduced-motion:no-preference){.ask[open]{animation:ask .34s ease-out}@keyframes ask{0%{transform:scale(.6);opacity:0}50%{transform:scale(1.06);opacity:1}75%{transform:scale(.97)}100%{transform:none}}}
-</style>
-<dialog class="ask" role="alertdialog" aria-labelledby="ask-name" aria-describedby="ask-words" tabindex="-1">
-<div class="ask-text"><h2 id="ask-name">&ldquo;Trunkline&rdquo; Would Like to Log Your Visits and Device Details</h2>
-<p id="ask-words">If you agree, each visit logs your internet address and rough location, the site you came from, and details of your browser and device, like its battery. That includes a fingerprint that can recognise this device when it comes back. Disagree stops this log, not the other counters described under <button type="button">Privacy</button>.</p></div>
-<div class="ask-keys"><button type="button">Disagree</button><button type="button">Agree</button></div>
-</dialog>
-<script>
-// Trunkline's own visit counter (workers/tracker), and the box that asks first. Like the other counters it runs out here and never
-// in app.html. It sends nothing unless somebody pressed Agree, and does not even ask a browser that asks sites not to track it.
-(() => {
-    if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
-    // The script above hides this page's cookies and most of its referrer from the other counters. These read and write the real ones.
-    const get = name => Reflect.get(Document.prototype, name, document), keep = answer => { Reflect.set(Document.prototype, 'cookie', 'trunkline_consent=' + answer + '; path=/; SameSite=Lax; Secure; max-age=31536000', document); };
-
-    /** One opening is one visit. trunkline-extra.js sends it with the details of the device. Should that file not have come, the visit is counted the short way. */
-    const visit = () => { const go = () => window.trunklineExtra ? trunklineExtra() : count(); if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go, { once: true }); else go(); };
-    /** The short way: the path of this page without anything after ? or #, the site somebody came from without the page on it, and the screen, time zone and language. */
-    function count() {
-        try {
-            const q = new URLSearchParams({ page: location.pathname }), add = (name, value) => { if (value) q.set(name, value); };
-            add('screen', window.screen && screen.width + 'x' + screen.height); add('tz', window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone); add('lang', navigator.language);
-            const from = /^https?:\/\/[^/?#]+/.exec(get('referrer')); add('referer', from && from[0] + '/');
-            fetch('https://blocksco-tracker.nicholas-tritsaris13.workers.dev/log?' + q, { method: 'GET', mode: 'no-cors', credentials: 'omit', keepalive: true }).catch(() => { });
-        } catch { }
-    }
-
-    function ask() {
-        const box = document.querySelector('.ask'), [more, no, yes] = box.querySelectorAll('button'), open = () => { box.showModal(); box.focus(); };   // the box itself, so that a key pressed by chance answers nothing
-        // From here on the box is gone, and the keyboard goes back to Trunkline.
-        const done = answer => { keep(answer); box.close(); box.remove(); frame.focus(); };
-        no.onclick = () => done('no'); yes.onclick = () => { done('yes'); visit(); };
-        // Escape, and the back button of a phone, are a no. They can never be a yes.
-        box.oncancel = e => { e.preventDefault(); done('no'); };
-        box.onkeydown = e => { if (e.key !== 'Tab') return; const at = document.activeElement; if (e.shiftKey ? at === more || at === box : at === yes) { e.preventDefault(); (e.shiftKey ? yes : more).focus(); } };
-        // The privacy page is inside the sealed frame. This word opens it there and takes the box and the blur away, so it can be read. The box comes back when that page is closed.
-        let ready = false; const show = () => frame.contentWindow.postMessage({ show: 'privacy' }, '*'); frame.addEventListener('load', () => { ready = true; }, { once: true });
-        more.onclick = () => { box.close(); frame.focus(); show(); if (!ready) frame.addEventListener('load', show, { once: true }); };
-        addEventListener('message', e => { if (e.source === frame.contentWindow && e.data && e.data.shut === 'privacy' && box.isConnected && !box.open) { open(); more.focus(); } });
-        open();
-    }
-
-    // Until 30 December 2026 the answers were "granted" and "declined". That box said nothing of a fingerprint or a battery, so a "granted" from then is asked again. A no stays a no.
-    try { const said = /(?:^|;\s*)trunkline_consent=([^;]*)/.exec(get('cookie'))?.[1]; if (said === 'yes') visit(); else if (said !== 'no' && said !== 'declined') ask(); } catch { }
-})();
-</script>
+<p>Trunkline has moved to <a href="https://trunkline.moe.page/">trunkline.moe.page</a>.</p>
 </body>
 </html>
